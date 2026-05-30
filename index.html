@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sè Elmia — Fòmasyon Biblik</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C47B8A;
+      --gold-light: #E8A0B0;
+      --dark: #0D0809;
+      --deep: #180D12;
+      --cream: #F5E8ED;
+      --text: #EDD4DC;
+      --muted: #8A6570;
+    }
+
+    body {
+      background-color: var(--deep);
+      color: var(--text);
+      font-family: 'Lato', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(201,168,76,0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 90%, rgba(201,168,76,0.08) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+      animation: fadeDown 0.9s ease both;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2A0F18, #4A1F30);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      box-shadow: 0 0 0 6px rgba(201,168,76,0.15), 0 12px 40px rgba(0,0,0,0.6);
+    }
+
+    .badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 7px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .handle {
+      color: var(--gold);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 32px 0;
+      animation: fadeIn 1s 0.3s ease both;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .divider span {
+      color: var(--gold);
+      font-size: 1.1rem;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 36px;
+      animation: fadeIn 1s 0.4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+    .stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+      text-align: center;
+      animation: fadeIn 1s 0.5s ease both;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.25s, border-color 0.25s, transform 0.2s;
+      animation: fadeUp 0.7s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent 60%, rgba(201,168,76,0.06));
+      pointer-events: none;
+    }
+    .card:hover {
+      background: rgba(201,168,76,0.07);
+      border-color: rgba(201,168,76,0.55);
+      transform: translateY(-2px);
+    }
+    .card:nth-child(1) { animation-delay: 0.55s; }
+    .card:nth-child(2) { animation-delay: 0.65s; }
+    .card:nth-child(3) { animation-delay: 0.75s; }
+    .card:nth-child(4) { animation-delay: 0.85s; }
+    .card:nth-child(5) { animation-delay: 0.95s; }
+
+    .card-icon {
+      font-size: 1.5rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(201,168,76,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-text { flex: 1; }
+    .card-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--cream);
+      margin-bottom: 2px;
+    }
+    .card-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .card-arrow {
+      color: var(--gold);
+      font-size: 1rem;
+      opacity: 0.6;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(3px);
+    }
+
+    .topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 40px;
+      animation: fadeIn 1s 1.1s ease both;
+    }
+    .tag {
+      background: rgba(201,168,76,0.08);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+
+    .verse-box {
+      background: rgba(201,168,76,0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 12px 12px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      animation: fadeIn 1s 1.2s ease both;
+    }
+    .verse-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--cream);
+      line-height: 1.7;
+      margin-bottom: 8px;
+    }
+    .verse-ref {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      animation: fadeIn 1s 1.3s ease both;
+    }
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      text-decoration: none;
+    }
+    .social-btn:hover {
+      background: rgba(201,168,76,0.22);
+      border-color: var(--gold);
+      transform: scale(1.1);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.08em;
+      animation: fadeIn 1s 1.4s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="avatar-wrap">
+      <div class="avatar">🌸</div>
+      <span class="badge">Vérifié ✓</span>
+    </div>
+    <h1>Sè Elmia</h1>
+    <p class="handle">@se.elmia • Fòmasyon Biblik</p>
+    <p class="tagline">« Grasa ou, m ap lonje lanmen m ba ou, paske se ou ki fòs mwen. »</p>
+  </div>
+
+  <!-- Divider -->
+  <div class="divider"><span>✦</span></div>
+
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">12K+</div>
+      <div class="stat-label">Abonnen</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Leson</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5 ans</div>
+      <div class="stat-label">Ministè</div>
+    </div>
+  </div>
+
+  <!-- Links Section -->
+  <p class="section-title">✦ Sa m ofri ✦</p>
+  <div class="links">
+
+    <a class="card" href="https://www.facebook.com/share/18eQ3FND4y/" target="_blank">
+      <div class="card-icon">📖</div>
+      <div class="card-text">
+        <div class="card-title">Fòmasyon Biblik Gratis</div>
+        <div class="card-desc">Kou chak semèn sou Ansyen ak Nouvo Testaman</div>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="https://www.tiktok.com/@elmiseisaac" target="_blank">
+      <div class="card-icon">🎙️</div>
+      <div class="card-text">
+        <div class="card-title">Podcast — Fwa & Fanm</div>
+        <div class="card-desc">Mesaj pou fanm ki vle grandi nan Kris la</div>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="https://wa.me/50948383636" target="_blank">
+      <div class="card-icon">🙏</div>
+      <div class="card-text">
+        <div class="card-title">Demande Priyè</div>
+        <div class="card-desc">Soumèt demann ou — m ap priye avèk ou</div>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="https://wa.me/50948383636" target="_blank">
+      <div class="card-icon">💬</div>
+      <div class="card-text">
+        <div class="card-title">Konsèy Espirityèl</div>
+        <div class="card-desc">Sesyon prive pou gide ou nan wout lafwa</div>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+    <a class="card" href="https://wa.me/50948383636" target="_blank">
+      <div class="card-icon">📱</div>
+      <div class="card-text">
+        <div class="card-title">Gwoup WhatsApp Fanm</div>
+        <div class="card-desc">Kominote a — etid biblik chak maten</div>
+      </div>
+      <span class="card-arrow">→</span>
+    </a>
+
+  </div>
+
+  <!-- Topics -->
+  <p class="section-title">✦ Sijè yo ✦</p>
+  <div class="topics">
+    <span class="tag">Priyè</span>
+    <span class="tag">Fanm & Lafwa</span>
+    <span class="tag">Fanmi</span>
+    <span class="tag">Delivrans</span>
+    <span class="tag">Adorasyon</span>
+    <span class="tag">Ansèyman</span>
+    <span class="tag">Konsèy</span>
+    <span class="tag">Idantite</span>
+  </div>
+
+  <!-- Verse -->
+  <div class="verse-box">
+    <p class="verse-text">"Fanm ki gen pèsonalite solid, ki ka jwenn l? Li gen plis valè pase bèl wòch ki chè."</p>
+    <p class="verse-ref">— Pwovèb 31:10</p>
+  </div>
+
+  <!-- Social -->
+  <div class="social">
+    <a class="social-btn" href="https://www.tiktok.com/@elmiseisaac" target="_blank" title="TikTok">🎵</a>
+    <a class="social-btn" href="https://www.facebook.com/share/18eQ3FND4y/" target="_blank" title="Facebook">📘</a>
+    <a class="social-btn" href="https://wa.me/50948383636" target="_blank" title="WhatsApp">📱</a>
+  </div>
+
+  <footer>© 2026 Sè Elmia — Ministè Limyè Bondye</footer>
+
+</div>
+</body>
+</html>
